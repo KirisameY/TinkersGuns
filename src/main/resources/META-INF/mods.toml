@@ -86,7 +86,7 @@ side="BOTH"
 [[dependencies.${mod_id}]]
 modId="toomanytinkers"
 mandatory=true
-versionRange="[1.1.2,1.2.0)"
+versionRange="[1.1.2,2.0.0)"
 ordering="AFTER"
 side="CLIENT"
 
