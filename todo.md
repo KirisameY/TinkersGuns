@@ -22,10 +22,10 @@
 - [x] 实装精准度
 - [x] 实装后坐力
 - [x] 部件模板的语言 key
+- [x] 枪械需要 tconstruct:modifiable/ranged/launcher 标签
 
 
 - 先看这里
-- [ ] 枪械需要 tconstruct:modifiable/ranged/launcher 标签
 - [ ] 后坐力准星漂移应该在客户端平滑一下
 
 
