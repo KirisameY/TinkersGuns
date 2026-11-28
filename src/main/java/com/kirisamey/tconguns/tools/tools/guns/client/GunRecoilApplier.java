@@ -17,6 +17,7 @@ public class GunRecoilApplier {
 
     private static float lastY = Float.NaN;
 
+    private static float lastPartialTime = 0;
 
     public static void addRecoil(float recoil, float returnSpd) {
         Minecraft mc = Minecraft.getInstance();
@@ -35,7 +36,7 @@ public class GunRecoilApplier {
 
 
     @SubscribeEvent
-    public static void onComputeCameraAngles(TickEvent.ClientTickEvent event) {
+    public static void onComputeCameraAngles(TickEvent.RenderTickEvent event) {
         Minecraft mc = Minecraft.getInstance();
         var player = mc.player;
         if (player == null) return;
@@ -48,11 +49,14 @@ public class GunRecoilApplier {
             }
         }
 
-        // y = b(ax-1)^2
-        // y'= b * 2(ax-1)a
-        //   = sqrt(4a^2b^2(ax-1)^2) (we know y'> 0)
-        //   = sqrt(4a^2by)
-        var d = Math.sqrt(4 * returnSpeed * returnSpeed * lastRecoilY * recoilY) / 20;
+        var delta = (event.renderTickTime + 1 - lastPartialTime) % 1f;
+        lastPartialTime = event.renderTickTime;
+
+        // y = b * (at - 1)^2
+        // y'= b * 2(at - 1)a
+        //   = sqrt(4 * a^2 * b^2 * (at - 1)^2) (we know y'> 0)
+        //   = sqrt(4 * a^2 * by)
+        var d = Math.sqrt(4 * returnSpeed * returnSpeed * lastRecoilY * recoilY) * delta / 20;
         d = KrMathUtils.clamp(d, 0, -recoilY);
         recoilY += (float) d;
         player.setXRot(player.getXRot() + (float) d);
