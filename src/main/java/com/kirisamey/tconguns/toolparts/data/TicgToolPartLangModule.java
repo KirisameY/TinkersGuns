@@ -11,10 +11,12 @@ public class TicgToolPartLangModule extends TicgLangModule {
 
     @Override protected void _collect(String locale) {
         TicgToolParts.LANGUAGE_ENTRIES.forEach((id, nameLang) -> {
-            var key = "item." + id.toLanguageKey();
+            var itemKey = "item." + id.toLanguageKey();
+            var patternKey = "pattern." + id.toLanguageKey();
             var name = nameLang.get(locale);
-            add(key, name);
-            addCast(key, name, locale);
+            add(itemKey, name);
+            add(patternKey, name);
+            addCast(itemKey, name, locale);
         });
     }
 
