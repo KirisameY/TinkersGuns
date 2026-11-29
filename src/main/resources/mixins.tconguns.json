@@ -10,6 +10,7 @@
         "MaterialStatsManagerMixin",
         "MinecraftMixin",
         "TConJEIMixin",
+        "TinkerBookAppendTicgInfoMixin",
         "TooltipUtilMixin"
     ],
     "injectors": {
