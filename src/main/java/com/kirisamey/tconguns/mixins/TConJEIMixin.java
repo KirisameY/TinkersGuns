@@ -17,6 +17,7 @@ public class TConJEIMixin {
     )
     private static void delayClinit(CallbackInfo ci) {
         try {
+            // this can solve the problem that loading thread deadlock, idk if there's a better solution.
             Thread.sleep(1000);
         } catch (InterruptedException ignored) {
         }

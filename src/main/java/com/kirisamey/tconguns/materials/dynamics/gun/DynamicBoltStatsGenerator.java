@@ -3,6 +3,7 @@ package com.kirisamey.tconguns.materials.dynamics.gun;
 import com.kirisamey.tconguns.materials.dynamics.DynamicMaterialStatsGeneratorBase;
 import com.kirisamey.tconguns.toolparts.materialstats.BarrelMaterialStats;
 import com.kirisamey.tconguns.toolparts.materialstats.BoltMaterialStats;
+import com.kirisamey.tconguns.tools.TicgToolStats;
 import org.jetbrains.annotations.NotNull;
 import slimeknights.tconstruct.library.materials.definition.MaterialId;
 import slimeknights.tconstruct.library.materials.stats.IMaterialStats;
@@ -30,7 +31,7 @@ public class DynamicBoltStatsGenerator extends DynamicMaterialStatsGeneratorBase
     }
 
     @Override protected @NotNull BoltMaterialStats calculateStat(LimbMaterialStats limbStats) {
-        var spd = 4 * (1f + limbStats.drawSpeed());
+        var spd = TicgToolStats.DynamicBaseFromVanilla.GUN.SHOT_SPEED + limbStats.drawSpeed() * TicgToolStats.DynamicRateFromVanilla.GUN.SHOT_SPEED_FROM_DRAW_SPEED;
         return new BoltMaterialStats(spd);
     }
 }

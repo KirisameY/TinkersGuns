@@ -2,6 +2,7 @@ package com.kirisamey.tconguns.materials.dynamics.gun;
 
 import com.kirisamey.tconguns.materials.dynamics.DynamicMaterialStatsGeneratorBase;
 import com.kirisamey.tconguns.toolparts.materialstats.BarrelMaterialStats;
+import com.kirisamey.tconguns.tools.TicgToolStats;
 import org.jetbrains.annotations.NotNull;
 import slimeknights.tconstruct.library.materials.definition.MaterialId;
 import slimeknights.tconstruct.library.materials.stats.IMaterialStats;
@@ -30,8 +31,8 @@ public class DynamicBarrelStatsGenerator extends DynamicMaterialStatsGeneratorBa
 
     @Override protected @NotNull BarrelMaterialStats calculateStat(LimbMaterialStats limbStats) {
         var dur = limbStats.durability();
-        var velocity = limbStats.velocity();
-        var accuracy = 1 + limbStats.accuracy();
+        var velocity = TicgToolStats.DynamicBaseFromVanilla.GUN.VELOCITY + limbStats.velocity() * TicgToolStats.DynamicRateFromVanilla.GUN.VELOCITY;
+        var accuracy = TicgToolStats.DynamicBaseFromVanilla.GUN.ACCURACY + limbStats.accuracy() * TicgToolStats.DynamicRateFromVanilla.GUN.ACCURACY;
         return new BarrelMaterialStats(dur, velocity, accuracy);
     }
 }

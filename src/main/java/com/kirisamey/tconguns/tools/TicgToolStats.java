@@ -4,12 +4,29 @@ import com.kirisamey.tconguns.TconGuns;
 import com.kirisamey.tconguns.datatype.BoltTypeToolStat;
 import com.kirisamey.tconguns.datatype.BoolToolStat;
 import com.mojang.logging.LogUtils;
-import net.minecraft.network.chat.TextColor;
 import slimeknights.tconstruct.library.tools.stat.FloatToolStat;
 import slimeknights.tconstruct.library.tools.stat.ToolStatId;
 import slimeknights.tconstruct.library.tools.stat.ToolStats;
 
 public class TicgToolStats {
+
+    public static class DynamicBaseFromVanilla {
+        public static class GUN {
+            public static final float VELOCITY = 0f;
+            public static final float ACCURACY = 1f;
+            public static final float SHOT_SPEED = 4f;
+            public static final float ATTACK = 0f;
+        }
+    }
+
+    public static class DynamicRateFromVanilla {
+        public static class GUN {
+            public static final float VELOCITY = 1f;
+            public static final float ACCURACY = 1f;
+            public static final float SHOT_SPEED_FROM_DRAW_SPEED = 6f;
+            public static final float ATTACK_FROM_PROJECTILE_DAMAGE = 0.5f;
+        }
+    }
 
     // basic values
     public static final FloatToolStat BULLET_ATTACK = ToolStats.register(new FloatToolStat(
