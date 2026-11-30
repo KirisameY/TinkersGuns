@@ -17,11 +17,11 @@ public class GunMaterialContent extends AbstractMaterialContent {
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(TconGuns.MODID, "gun_material");
 
     public static final List<MaterialStatsId> SUPPORT_STAT_TYPES = List.of(
-            BarrelMaterialStats.ID,
+            GunbodyMaterialStats.ID,
             BoltMaterialStats.ID,
+            BarrelMaterialStats.ID,
             GunHandleMaterialStats.ID,
-            MagazineMaterialStats.ID,
-            GunbodyMaterialStats.ID
+            MagazineMaterialStats.ID
     );
 
     public GunMaterialContent(MaterialVariantId materialVariant, boolean detailed) {

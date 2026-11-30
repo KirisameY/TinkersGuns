@@ -203,6 +203,7 @@ dependencies {
 
     runtimeOnly fg.deobf("curse.maven:selene-499980:7945711")
     runtimeOnly fg.deobf("curse.maven:mmmmmmmmmmmm-225738:6860192")
+    runtimeOnly fg.deobf("curse.maven:deads-displays-1695650:8884064")
 
     // runtimeOnly fg.deobf("curse.maven:imblocker-483760:7310351")
 
