@@ -10,14 +10,12 @@ import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(modid = TconGuns.MODID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class GunRecoilApplier {
+    private static double currentSpdY = 0;
+    private static double currentRecoilY = 0;
+    private static double returnFrom = 0;
+    private static double returnSpeed = 1;
 
-    private static float pendingRecoilY = 0;
-    private static float currentRecoilY = 0;
-    private static float currentSpd = 0;
-
-    private static float returnSpeed = 1;
-
-    private static float lastY = Float.NaN;
+    private static double lastY = Float.NaN;
 
     private static double lastPartialTime = 0;
 
@@ -26,7 +24,15 @@ public class GunRecoilApplier {
         var player = mc.player;
         if (player == null) return;
 
-        pendingRecoilY -= recoil;
+        var addSpd = (double) -recoil;
+        if (currentSpdY < 0) {
+            var m = currentSpdY / addSpd;
+            addSpd /= (m + 1);
+        } else if (currentSpdY > 0) {
+            addSpd -= currentSpdY;
+        }
+        currentSpdY += addSpd;
+
         returnSpeed = returnSpd / 2;
     }
 
@@ -40,82 +46,53 @@ public class GunRecoilApplier {
         var delta = (event.getPartialTick() + 1 - lastPartialTime) % 1f;
         lastPartialTime = event.getPartialTick();
 
-        var acc = 1f;
-
-        double deltaY = 0;
+        var currentY = player.getXRot();
         {
-            // 計算後座影響
-            var targetSpd = pendingRecoilY * 15;
-            if (currentSpd > targetSpd) currentSpd = (float) Math.max(targetSpd, currentSpd + targetSpd * delta * acc);
+            var d = currentY - lastY;
+            if (d > 0) currentRecoilY = Math.min(0, currentRecoilY + d);
         }
 
+        var deltaY = 0d;
         {
-            // 計算回正影響
-            var targetSpd = -currentRecoilY * 10 * returnSpeed;
-            if (currentSpd < targetSpd)
-                currentSpd = (float) Math.min(targetSpd, currentSpd + targetSpd * 0.5 * delta * acc);
-        }
-
-        {
-            // 回正閾值
-            if (currentSpd > 0) pendingRecoilY = 0;
-        }
-
-        {
-            // 應用後座
-            if (currentSpd < 0) {
-                var applied = Math.max(currentSpd / 20 * delta, pendingRecoilY);
-                deltaY += applied;
-                pendingRecoilY -= (float) applied;
-                currentRecoilY += (float) applied;
-            }
-        }
-
-        {
-            // 計算玩家輸入
-            var currentY = player.getXRot();
-            if (!Float.isNaN(lastY)) {
-                var d = currentY - lastY;
-                if (d > 0) {
-                    currentRecoilY += Math.min(d, -currentRecoilY);
-                }
-            }
-        }
-
-        {
-            // 應用回正
-            if (currentSpd > 0) {
-                double overflow = 0;
-                if (currentRecoilY < 0) {
-                    var d = currentSpd * delta / 20;
-                    if (d > -currentRecoilY) {
-                        overflow = d + currentRecoilY;
-                        d = -currentRecoilY;
-                    }
-                    deltaY += d;
-                    currentRecoilY += (float) d;
+            if (currentSpdY < 0) {
+                deltaY = Math.max(currentSpdY * delta, -90 - currentY);
+                currentRecoilY += deltaY;
+                var a = returnSpeed * 91.78 * delta / 20;
+                if (a >= -currentSpdY) {
+                    currentSpdY = 0;
+                    returnFrom = currentRecoilY + deltaY;
                 } else {
-                    overflow = currentSpd * delta / 20;
+                    currentSpdY += a;
                 }
-                currentRecoilY = (float) Math.min(0, currentRecoilY + overflow);
+            } else if (currentRecoilY < 0) {
+                var y = currentRecoilY / returnFrom;
+                //y = (1 - Math.pow(1 - y, y));
+                // 映射到前面大段加速後面小段剎車
+                if (y > 0.1378) {
+                    y = y - 0.1378 * 1.1378;
+                } else {
+                    y = (y - 0.1378) / (0.1391 + 0.001391);
+                }
+
+                // y = sin(t)
+                // dy/dt = cos(t)
+                //       = sqrt(1-sin(t)^2)
+                //       = sqrt(1-y^2)
+                // dy = sqrt(1-y^2) * dt
+                var dy = Math.sqrt(1 - y * y) * delta / 20;
+
+                var m = returnFrom / 180 + 0.5;
+
+                var d = dy
+                        * (Math.PI / 2) * returnSpeed * (1.9178 + 1.1378) * (1 + m) // t 軸縮放
+                        * -returnFrom;                                              // y 軸縮放
+                deltaY = Math.min(d, -currentRecoilY);
+                currentRecoilY += deltaY;
             }
         }
 
-        {
-            // 應用回正剎車
-            if (currentSpd > 0) {
-                var dampStartFrom = 5d;
-                var currentRecoilYAbs = Math.abs(currentRecoilY);
-                if (currentRecoilYAbs < dampStartFrom) {
-                    var x = currentRecoilYAbs / dampStartFrom;
-                    var rate = 1 - Math.pow(x, 2);
-                    currentSpd *= (float) (rate * delta);
-                }
-            }
-        }
-
-        var newXRot = player.getXRot() + deltaY;
-        player.setXRot((float) newXRot);
-        lastY = (float) newXRot;
+        var newY = currentY + deltaY;
+        player.setXRot((float) newY);
+        lastY = newY;
     }
 }
