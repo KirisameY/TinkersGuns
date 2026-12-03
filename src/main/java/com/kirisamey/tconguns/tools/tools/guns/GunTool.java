@@ -294,9 +294,17 @@ public abstract class GunTool extends ModifiableItem {
             if (!isFree(gunTool, tmpStats, time)) return;
 
             var ammoStack = ammoInv.getStackInSlot(0);
-            if (ammoStack.isEmpty()) return;
+            if (ammoStack.isEmpty()) {
+                if (user instanceof ServerPlayer player)
+                    player.displayClientMessage(Component.translatable("msg.tconguns.bullet_not_found"), true);
+                return;
+            }
             var ammoTool = ToolStack.from(ammoStack);
-            if (ammoTool.isBroken()) return;
+            if (ammoTool.isBroken()) {
+                if (user instanceof ServerPlayer player)
+                    player.displayClientMessage(Component.translatable("msg.tconguns.bullet_ran_out"), true);
+                return;
+            }
 
             int maxAmmo = gunTool.getStats().get(TicgToolStats.GUN_MAGAZINE_CAPACITY).intValue();
             if (gunStats.getAmmoLoaded() >= maxAmmo) return;

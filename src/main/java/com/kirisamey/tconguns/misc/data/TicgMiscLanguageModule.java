@@ -11,6 +11,8 @@ public class TicgMiscLanguageModule extends TicgLangModule {
     private final static List<Pair<String, LanguageEntry>> LANG = List.<Pair<String, LanguageEntry>>of(
             Pair.of("menu.title.tconguns.gun_ammo", new LanguageEntry("Magazine of [%1$s]", "「%1$s」弹仓")),
 
+            Pair.of("msg.tconguns.bullet_not_found", new LanguageEntry("Ammo not found, hold the reload key to open the magazine.", "未装入弹药，长按换弹键以打开弹仓。")),
+            Pair.of("msg.tconguns.bullet_ran_out", new LanguageEntry("Ammo exhausted, hold the reload key to open the magazine.", "弹药已用尽，长按换弹键以打开弹仓。")),
 
             Pair.of("itemGroup.tconguns.guns", new LanguageEntry("TiCG: Guns", "匠魂枪械：枪械")),
             Pair.of("itemGroup.tconguns.bullets", new LanguageEntry("TiCG: Bullets", "匠魂枪械：弹药")),
