@@ -188,16 +188,17 @@ dependencies {
     compileOnly("io.vavr:vavr:1.0.1")
 
     // mods
-    implementation fg.deobf("curse.maven:tinkers-construct-74072:7449219")
+    implementation fg.deobf("curse.maven:tinkers-construct-74072:8944121")
 
     compileOnly fg.deobf("files:TooManyTinkers:1.1.2-all")
     clientRunOnly fg.deobf("files:TooManyTinkers:1.1.2-all")
 
-    compileOnly fg.deobf("curse.maven:mantle-74924:7563777")
-    runtimeOnly fg.deobf("curse.maven:mantle-74924:7563777")
+    compileOnly fg.deobf("curse.maven:mantle-74924:9446748")
+    runtimeOnly fg.deobf("curse.maven:mantle-74924:9446748")
 
     // tools
-    runtimeOnly fg.deobf("curse.maven:jei-238222:7270446")
+    runtimeOnly fg.deobf("curse.maven:mezzconfig-1689768:9527933")
+    runtimeOnly fg.deobf("curse.maven:jei-238222:9882487")
     compileOnly fg.deobf("curse.maven:tconjei-974154:7372437")
     runtimeOnly fg.deobf("curse.maven:tconjei-974154:7372437")
 
