@@ -34,6 +34,12 @@ public abstract class BoltType {
             @NotNull LivingEntity user, InteractionHand hand, ServerLevel level, long currentTick,
             @NotNull ItemStack gun, @NotNull IToolStackView gunTool, GunTool gunType, GunInputType inputType,
             GunStats gunStats, GunTempStats tempStats,
-            ItemStack ammo, @NotNull ToolStack ammoTool,
-            Runnable shot);
+            ItemStack ammo, @NotNull ToolStack ammoTool
+    );
+
+    abstract public void handleReloadByFire(
+            @NotNull LivingEntity user, InteractionHand hand, ServerLevel level, long currentTick,
+            @NotNull ItemStack gun, @NotNull IToolStackView gunTool, GunTool gunType, GunInputType inputType,
+            GunStats gunStats, GunTempStats tempStats
+    );
 }

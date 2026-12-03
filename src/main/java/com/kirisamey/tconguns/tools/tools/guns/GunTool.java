@@ -167,12 +167,16 @@ public abstract class GunTool extends ModifiableItem {
             var tmpStats = caps._2;
             var ammoInv = caps._3;
 
-            if (gunStats.getAmmoLoaded() <= 0) return;
-
             var level = user.level();
             if (!(level instanceof ServerLevel serverLevel)) return;
 
             var currentTick = serverLevel.getGameTime();
+            var boltType = gunTool.getStats().get(TicgToolStats.GUN_BOLT_TYPE);
+
+            if (gunStats.getAmmoLoaded() <= 0) {
+                boltType.handleReloadByFire(user, hand, serverLevel, currentTick, gun, gunTool, this, inputType, gunStats, tmpStats);
+                return;
+            }
 
             var ammo = ammoInv.getStackInSlot(0);
             if (ammo.isEmpty()) return;
@@ -185,27 +189,30 @@ public abstract class GunTool extends ModifiableItem {
 
             if (ammoTool.isBroken()) return;
 
-
-            Runnable shot = () -> {
-                var slot = hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND;
-
-                shot(user, hand, gun, gunTool, ammo, ammoTool, level, tmpStats, currentTick);
-                gunStats.setAmmoLoaded(gunStats.getAmmoLoaded() - 1);
-                tmpStats.setLastShot(currentTick);
-
-                ToolDamageUtil.damageAnimated(gunTool, 1, user, hand);
-                ToolDamageUtil.damage(ammoTool, 1, user, ammo);
-
-                TicgGunSyncing.CHANNEL2C.send(
-                        PacketDistributor.ALL.noArg(),
-                        new TicgGunPackets2C.GunShot(user, slot)
-                );
-            };
-
-            var boltType = gunTool.getStats().get(TicgToolStats.GUN_BOLT_TYPE);
-            boltType.handleFire(user, hand, serverLevel, currentTick, gun, gunTool, this, inputType, gunStats, tmpStats, ammo, ammoTool, shot);
-
+            boltType.handleFire(user, hand, serverLevel, currentTick, gun, gunTool, this, inputType, gunStats, tmpStats, ammo, ammoTool);
         });
+    }
+
+    /// Call this in BoltType.handleFire only!
+    public void applyEntityShot(
+            @NotNull LivingEntity user, InteractionHand hand, ServerLevel level, long currentTick,
+            @NotNull ItemStack gun, @NotNull IToolStackView gunTool,
+            ItemStack ammo, @NotNull ToolStack ammoTool,
+            GunStats gunStats, GunTempStats tempStats
+    ) {
+        var slot = hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND;
+
+        shot(user, hand, gun, gunTool, ammo, ammoTool, level, tempStats, currentTick);
+        gunStats.setAmmoLoaded(gunStats.getAmmoLoaded() - 1);
+        tempStats.setLastShot(currentTick);
+
+        ToolDamageUtil.damageAnimated(gunTool, 1, user, hand);
+        ToolDamageUtil.damage(ammoTool, 1, user, ammo);
+
+        TicgGunSyncing.CHANNEL2C.send(
+                PacketDistributor.ALL.noArg(),
+                new TicgGunPackets2C.GunShot(user, slot)
+        );
     }
 
     protected static void shot(
@@ -386,7 +393,7 @@ public abstract class GunTool extends ModifiableItem {
 
         var reloadLst = tmpStats.getLastReload();
         var reloadSpd = tool.getStats().get(TicgToolStats.GUN_RELOAD_SPEED);
-        if ((time - reloadLst < 20f / reloadSpd)) return false;
+        if ((time - reloadLst < 20f / reloadSpd + 1)) return false;
 
         return true;
     }
