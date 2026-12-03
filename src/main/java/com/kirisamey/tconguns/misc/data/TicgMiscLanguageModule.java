@@ -9,7 +9,7 @@ import java.util.List;
 public class TicgMiscLanguageModule extends TicgLangModule {
 
     private final static List<Pair<String, LanguageEntry>> LANG = List.<Pair<String, LanguageEntry>>of(
-            Pair.of("menu.title.tconguns.gun_ammo", new LanguageEntry("Magazine of %1$s", "%1$s 弹仓")),
+            Pair.of("menu.title.tconguns.gun_ammo", new LanguageEntry("Magazine of [%1$s]", "「%1$s」弹仓")),
 
 
             Pair.of("itemGroup.tconguns.guns", new LanguageEntry("TiCG: Guns", "匠魂枪械：枪械")),
@@ -24,10 +24,10 @@ public class TicgMiscLanguageModule extends TicgLangModule {
             Pair.of("item.tconguns.gun_small.description", new LanguageEntry(
                     "Lightweight tinker gun with a short barrel, causing bullets to lose velocity quickly after leaving the barrel. " +
                             "However, it is compact and lightweight, making it easy to dual-wield.\n" +
-                            "Note: Requires tinker bullets to function properly. Right-click while sneaking to open the magazine;" +
-                            " after loading artisan bullets, press the reload key to reload (default key: R; see Key Bindings for details).",
+                            "Note: Requires tinker bullets to use properly. Hold the reload key to open the magazine GUI" +
+                            " (default key: R; see Key Bindings for details).",
                     "小型的工匠枪械，枪膛较短故而弹药出膛后衰减较快。但小巧轻便，且可以轻易双持使用。\n" +
-                            "注：需要装填工匠子弹才能正常使用，潜行时单击右键即可开启弹仓，装入工匠子弹后按换弹键装弹(默认键位R，详见键位映射)")
+                            "注：需要在弹仓中装入工匠子弹才能正常使用，长按换弹键即可开启弹仓GUI(默认键位R，详见键位映射)。")
             ),
 
             Pair.of("item.tconguns.base_bullet", new LanguageEntry("Basic Tinker Bullet", "基础工匠子弹")),

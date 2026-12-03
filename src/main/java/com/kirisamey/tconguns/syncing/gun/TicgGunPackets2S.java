@@ -110,4 +110,30 @@ public class TicgGunPackets2S {
             ctx.setPacketHandled(true);
         }
     }
+
+
+    @SuppressWarnings("InstantiationOfUtilityClass")
+    public static class AmmoInventoryCalled {
+        private AmmoInventoryCalled() {
+        }
+
+        public final static AmmoInventoryCalled INSTANCE = new AmmoInventoryCalled();
+
+        public static void encode(AmmoInventoryCalled packet, FriendlyByteBuf buf) {
+        }
+
+        public static AmmoInventoryCalled decode(FriendlyByteBuf buf) {
+            return INSTANCE;
+        }
+
+        public static void handle(AmmoInventoryCalled packet, Supplier<NetworkEvent.Context> network) {
+            var ctx = network.get();
+            ctx.enqueueWork(() -> {
+                var player = ctx.getSender();
+                if (player == null) return;
+                TicgGunAmmoInventoryServerHandler.openInventory(player);
+            });
+            ctx.setPacketHandled(true);
+        }
+    }
 }

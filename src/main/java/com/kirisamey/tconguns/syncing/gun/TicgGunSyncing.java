@@ -67,6 +67,15 @@ public class TicgGunSyncing {
                 TicgGunPackets2S.ReloadPressed::handle,
                 Optional.of(NetworkDirection.PLAY_TO_SERVER)
         );
+        // ammo inventory
+        CHANNEL2S.registerMessage(
+                packetIdS++,
+                TicgGunPackets2S.AmmoInventoryCalled.class,
+                TicgGunPackets2S.AmmoInventoryCalled::encode,
+                TicgGunPackets2S.AmmoInventoryCalled::decode,
+                TicgGunPackets2S.AmmoInventoryCalled::handle,
+                Optional.of(NetworkDirection.PLAY_TO_SERVER)
+        );
         //</editor-fold>
 
         //<editor-fold desc="2C">

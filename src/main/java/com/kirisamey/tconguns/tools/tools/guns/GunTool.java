@@ -128,15 +128,15 @@ public abstract class GunTool extends ModifiableItem {
 
         super.releaseUsing(stack, level, entity, timeLeft);
 
-        if (timeLeft > 72000 - 4 && !level.isClientSide() && entity instanceof ServerPlayer player) {
-            if (player.isCrouching()) {
-                var name = stack.getHoverName();
-                var slot = player.getInventory().selected;
-                if (player.getInventory().getItem(slot) != stack) slot = Inventory.SLOT_OFFHAND;
-                if (player.getInventory().getItem(slot) == stack)
-                    GunAmmoMenu.open(player, name, slot);
-            }
-        }
+//        if (timeLeft > 72000 - 4 && !level.isClientSide() && entity instanceof ServerPlayer player) {
+//            if (player.isCrouching()) {
+//                var name = stack.getHoverName();
+//                var slot = player.getInventory().selected;
+//                if (player.getInventory().getItem(slot) != stack) slot = Inventory.SLOT_OFFHAND;
+//                if (player.getInventory().getItem(slot) == stack)
+//                    GunAmmoMenu.open(player, name, slot);
+//            }
+//        }
 
         entity.stopUsingItem();
 
