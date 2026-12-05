@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "tconguns:item/red_sand_cast/blast_bullet_head"
+  }
+}

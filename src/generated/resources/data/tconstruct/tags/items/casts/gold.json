@@ -1,6 +1,7 @@
 {
   "values": [
     "tconguns:base_bullet_head_cast",
+    "tconguns:blast_bullet_head_cast",
     "tconguns:base_bullet_shell_cast",
     "tconguns:gunpowder_cast",
     "tconguns:barrel_cast",

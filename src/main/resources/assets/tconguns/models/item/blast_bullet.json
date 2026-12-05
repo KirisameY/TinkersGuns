@@ -1,0 +1,16 @@
+{
+  "loader": "tconstruct:tool",
+  "parent": "tconguns:item/base_bullet",
+
+  "textures": {
+    "head": "tconguns:item/tool/bullet/head_blast",
+    "tag": "tconguns:item/tool/bullet/tag_blast"
+  },
+
+  "parts": [
+    {"name": "shell", "index": 1},
+    {"name": "head", "index": 0},
+    {"name": "gunpowder", "index": 2},
+    {"name": "tag", "index": -1}
+  ]
+}

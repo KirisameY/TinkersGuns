@@ -34,7 +34,7 @@ public class TicgToolStats {
     ));
 
     public static final FloatToolStat BULLET_VELOCITY = ToolStats.register(new FloatToolStat(
-            statId("bullet_velocity"), 0xff66ccff, 500, 0, Float.MAX_VALUE, TicgToolTags.BULLET
+            statId("bullet_velocity"), 0xff66ccff, 1, 0, Float.MAX_VALUE, TicgToolTags.BULLET
     ));
 
     public static final FloatToolStat BULLET_VELOCITY_ATTENUATION = ToolStats.register(new FloatToolStat(

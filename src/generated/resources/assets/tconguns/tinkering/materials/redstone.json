@@ -11,28 +11,13 @@
       "type": "tconstruct:recolor_sprite",
       "color_mapping": {
         "type": "tconstruct:grey_to_color",
-        "palette": [
-          {
-            "color": "FF000000",
-            "grey": 0
-          },
-          {
-            "color": "FF2D0000",
-            "grey": 63
-          },
-          {
-            "color": "FF5C0700",
-            "grey": 102
-          },
-          {
-            "color": "FFFF0000",
-            "grey": 161
-          },
-          {
-            "color": "FFFF6666",
-            "grey": 255
-          }
-        ]
+        "palette": {
+          "000": "FF000000",
+          "063": "FF2D0000",
+          "102": "FF5C0700",
+          "161": "FFFF0000",
+          "255": "FFFF6666"
+        }
       }
     }
   }

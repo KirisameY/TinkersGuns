@@ -1,15 +1,19 @@
 {
   "icon": {
-    "item": "tconguns:base_bullet",
-    "nbt": "{Damage:0,tic_broken:0b,tic_display:1b,tic_materials:[\"tconstruct:ui_render#head\",\"tconstruct:ui_render#handle\",\"tconstruct:ui_render#extra\",\"tconstruct:ui_render#large\",\"tconstruct:ui_render#extra_large\"]}"
+    "pattern": "tconguns:tinker_bullet"
   },
   "input_slots": [
     {
-      "filter": {
-        "item": "tconguns:base_bullet_head"
-      },
-      "icon": "tconguns:base_bullet_head",
-      "translation_key": "item.tconguns.base_bullet_head",
+      "filter": [
+        {
+          "item": "tconguns:base_bullet_head"
+        },
+        {
+          "item": "tconguns:blast_bullet_head"
+        }
+      ],
+      "icon": "tconguns:bullet_head",
+      "translation_key": "pattern.tconguns.bullet_head",
       "x": 44,
       "y": 30
     },
@@ -33,5 +37,5 @@
     }
   ],
   "sortIndex": 8,
-  "translation_key": "item.tconguns.base_bullet"
+  "translation_key": "pattern.tconguns.tinker_bullet"
 }

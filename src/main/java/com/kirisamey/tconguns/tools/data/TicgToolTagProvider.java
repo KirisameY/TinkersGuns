@@ -1,8 +1,12 @@
 package com.kirisamey.tconguns.tools.data;
 
 import com.kirisamey.tconguns.TconGuns;
+import com.kirisamey.tconguns.tools.TicgToolPatterns;
+import com.kirisamey.tconguns.tools.TicgToolStats;
 import com.kirisamey.tconguns.tools.TicgToolTags;
 import com.kirisamey.tconguns.tools.TicgTools;
+import io.vavr.collection.List;
+import io.vavr.collection.Stream;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
@@ -28,15 +32,15 @@ public class TicgToolTagProvider extends ItemTagsProvider {
     }
 
     @Override protected void addTags(@NotNull HolderLookup.Provider provider) {
-        addToolTags(
-                TicgTools.GUN_SMALL,
-                MULTIPART_TOOL, SMALL_TOOLS, DURABILITY, LAUNCHERS ,GUN
-        );
+        TicgTools.GUNS.forEach(gun -> addToolTags(
+                gun,
+                MULTIPART_TOOL, SMALL_TOOLS, DURABILITY, LAUNCHERS, GUN
+        ));
 
-        addToolTags(
-                TicgTools.BASE_BULLET,
+        TicgTools.BULLETS.forEach(bullet -> addToolTags(
+                bullet,
                 MULTIPART_TOOL, SMALL_TOOLS, DURABILITY, BULLET
-        );
+        ));
     }
 
     @SafeVarargs

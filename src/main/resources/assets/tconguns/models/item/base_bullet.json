@@ -5,13 +5,15 @@
   "textures": {
     "head": "tconguns:item/tool/bullet/head",
     "shell": "tconguns:item/tool/bullet/shell",
-    "gunpowder": "tconguns:item/tool/bullet/gunpowder"
+    "gunpowder": "tconguns:item/tool/bullet/gunpowder",
+    "tag": "tconguns:item/tool/bullet/tag"
   },
 
   "parts": [
     {"name": "shell", "index": 1},
     {"name": "head", "index": 0},
-    {"name": "gunpowder", "index": 2}
+    {"name": "gunpowder", "index": 2},
+    {"name": "tag", "index": -1}
   ],
 
   "overrides": [

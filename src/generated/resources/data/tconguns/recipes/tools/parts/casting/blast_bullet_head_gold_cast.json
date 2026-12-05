@@ -1,0 +1,8 @@
+{
+  "type": "tconstruct:table_casting_material",
+  "cast": {
+    "tag": "tconguns:casts/multi_use/blast_bullet_head"
+  },
+  "item_cost": 1,
+  "result": "tconguns:blast_bullet_head"
+}

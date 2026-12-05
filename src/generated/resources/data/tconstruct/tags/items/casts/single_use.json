@@ -1,6 +1,7 @@
 {
   "values": [
     "#tconguns:casts/single_use/base_bullet_head",
+    "#tconguns:casts/single_use/blast_bullet_head",
     "#tconguns:casts/single_use/base_bullet_shell",
     "#tconguns:casts/single_use/gunpowder",
     "#tconguns:casts/single_use/barrel",

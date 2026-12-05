@@ -24,6 +24,7 @@ public class TicgToolPartRecipeProvider extends RecipeProviderBase implements IT
 
     @Override protected void buildRecipes(Consumer<FinishedRecipe> consumer) {
         part(consumer, TicgToolParts.BASE_BULLET_HEAD, TicgToolPartCasts.BASE_BULLET_HEAD, 1);
+        part(consumer, TicgToolParts.BLAST_BULLET_HEAD, TicgToolPartCasts.BLAST_BULLET_HEAD, 1);
         part(consumer, TicgToolParts.BASE_BULLET_SHELL, TicgToolPartCasts.BASE_BULLET_SHELL, 1);
         part(consumer, TicgToolParts.GUNPOWDER, TicgToolPartCasts.GUNPOWDER, 2);
 

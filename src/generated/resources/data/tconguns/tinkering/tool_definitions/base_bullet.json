@@ -37,7 +37,9 @@
     },
     {
       "type": "tconstruct:base_stats",
-      "stats": {}
+      "stats": {
+        "tconguns:bullet_velocity": 500.0
+      }
     },
     {
       "type": "tconstruct:modifier_slots",

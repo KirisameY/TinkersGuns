@@ -46,6 +46,8 @@ public class TicgToolParts extends TicgModuleBase {
 
     public static final ItemObject<ToolPartItem> BASE_BULLET_HEAD = part("base_bullet_head", BulletHeadMaterialStats.ID,
             new LanguageEntry("Basic Bullet Head", "基础弹头"));
+    public static final ItemObject<ToolPartItem> BLAST_BULLET_HEAD = part("blast_bullet_head", BulletHeadMaterialStats.ID,
+            new LanguageEntry("Blast Bullet Head", "爆破弹头"));
     public static final ItemObject<ToolPartItem> BASE_BULLET_SHELL = part("base_bullet_shell", BulletShellMaterialStats.ID,
             new LanguageEntry("Basic Bullet Shell", "基础弹壳"));
     public static final ItemObject<ToolPartItem> GUNPOWDER = part("gunpowder", GunpowderMaterialStats.ID,

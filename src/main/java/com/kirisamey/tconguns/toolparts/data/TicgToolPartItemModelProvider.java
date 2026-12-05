@@ -33,6 +33,7 @@ public class TicgToolPartItemModelProvider extends ItemModelProvider {
         part(GUNBODY_SMALL);
 
         part(BASE_BULLET_HEAD, "parts/base_bullet_head").offset(-2, 2);
+        part(BLAST_BULLET_HEAD, "parts/blast_bullet_head").offset(-2, 2);
         part(BASE_BULLET_SHELL, "bullet/shell").offset(1, -1);
         part(GUNPOWDER, "parts/gunpowder");
 

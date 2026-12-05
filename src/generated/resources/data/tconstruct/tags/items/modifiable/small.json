@@ -1,6 +1,7 @@
 {
   "values": [
     "tconguns:gun_small",
-    "tconguns:base_bullet"
+    "tconguns:base_bullet",
+    "tconguns:blast_bullet"
   ]
 }

@@ -20,6 +20,7 @@ public class TicgToolRecipeProvider extends RecipeProviderBase implements IToolR
 
         toolBuilding(consumer, TicgTools.GUN_SMALL, folder);
         toolBuilding(consumer, TicgTools.BASE_BULLET, folder);
+        toolBuilding(consumer, TicgTools.BLAST_BULLET, folder);
     }
 
     @Override public @NotNull String getName() {
