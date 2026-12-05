@@ -1,7 +1,6 @@
 {
   "icon": {
-    "item": "tconguns:gun_small",
-    "nbt": "{Damage:0,tic_broken:0b,tic_display:1b,tic_materials:[\"tconstruct:ui_render#head\",\"tconstruct:ui_render#handle\",\"tconstruct:ui_render#extra\",\"tconstruct:ui_render#large\",\"tconstruct:ui_render#extra_large\"]}"
+    "pattern": "tconguns:tinker_gun"
   },
   "input_slots": [
     {
@@ -51,5 +50,5 @@
     }
   ],
   "sortIndex": 8,
-  "translation_key": "item.tconguns.gun_small"
+  "translation_key": "pattern.tconguns.tinker_gun"
 }

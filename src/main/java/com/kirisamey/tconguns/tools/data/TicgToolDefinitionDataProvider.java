@@ -79,7 +79,7 @@ public class TicgToolDefinitionDataProvider extends AbstractToolDefinitionDataPr
                 // stats
                 .module(new SetStatsModule(StatsNBT.builder()
 //                        .set(TicgToolStats.BULLET_ATTACK, 1f)
-                        .set(TicgToolStats.BULLET_VELOCITY, 500f)
+//                        .set(TicgToolStats.BULLET_VELOCITY, 500f)
                         .build()))
                 .smallToolStartingSlots();
         define(TicgToolDefinitions.BLAST_BULLET)
@@ -92,7 +92,7 @@ public class TicgToolDefinitionDataProvider extends AbstractToolDefinitionDataPr
                 .module(defT1_2P3)
                 // stats
                 .module(new SetStatsModule(StatsNBT.builder()
-                        .set(TicgToolStats.BULLET_VELOCITY, 5f)
+//                        .set(TicgToolStats.BULLET_VELOCITY, 5f)
                         .build()))
                 .smallToolStartingSlots();
     }
