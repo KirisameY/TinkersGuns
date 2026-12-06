@@ -1,5 +1,6 @@
 package com.kirisamey.tconguns.tools.tools.bullets;
 
+import com.kirisamey.tconguns.entity.projectiles.BulletProjectile;
 import com.kirisamey.tconguns.tools.TicgToolStats;
 import com.kirisamey.tconguns.utils.ToolStatShowUtils;
 import lombok.extern.log4j.Log4j2;
@@ -8,6 +9,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.apache.commons.lang3.RandomUtils;
 import org.jetbrains.annotations.NotNull;
@@ -58,4 +60,6 @@ public abstract class BulletTool extends ModifiableItem {
             level.addParticle(ParticleTypes.CRIT, pos.x, pos.y, pos.z, spd.x + dx, spd.y + dy, spd.z + dz);
         }
     }
+
+    public abstract BulletProjectile generateProjectile(Level level);
 }

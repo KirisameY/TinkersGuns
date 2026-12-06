@@ -1,7 +1,6 @@
 package com.kirisamey.tconguns.tools.tools.guns;
 
 import com.kirisamey.tconguns.TconGuns;
-import com.kirisamey.tconguns.entity.projectiles.BulletProjectile;
 import com.kirisamey.tconguns.syncing.gun.TicgGunPackets2C;
 import com.kirisamey.tconguns.syncing.gun.TicgGunSyncing;
 import com.kirisamey.tconguns.tools.TicgToolStats;
@@ -12,9 +11,7 @@ import com.kirisamey.tconguns.tools.tools.guns.capabilities.TicgGunCapabilities;
 import com.kirisamey.tconguns.tools.tools.guns.capabilities.containers.GunStats;
 import com.kirisamey.tconguns.tools.tools.guns.capabilities.containers.GunTempStats;
 import com.kirisamey.tconguns.tools.tools.bullets.BulletTool;
-import com.kirisamey.tconguns.tools.tools.guns.client.ClientTempGunState;
 import com.kirisamey.tconguns.utils.ToolStatShowUtils;
-import com.kirisamey.tconguns.gui.GunAmmoMenu;
 import io.vavr.Tuple;
 import io.vavr.Tuple3;
 import io.vavr.Tuple5;
@@ -23,7 +20,6 @@ import io.vavr.control.Option;
 import lombok.extern.log4j.Log4j2;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -32,7 +28,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -60,11 +55,8 @@ import slimeknights.tconstruct.library.tools.item.ModifiableItem;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 
-import javax.swing.*;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
-import java.util.function.Consumer;
 
 @Log4j2
 public abstract class GunTool extends ModifiableItem {
@@ -233,7 +225,9 @@ public abstract class GunTool extends ModifiableItem {
             shotDir = randomConeGaussian(shotDir, maxAngle, level.random);
         }
 
-        BulletProjectile.shot(gun, ammo, gunTool, ammoTool, user, level, initV, shotDir);
+        if (!(ammo.getItem() instanceof BulletTool bulletType)) return;
+        var bulletProjectile = bulletType.generateProjectile(level);
+        bulletProjectile.shoot(gun, ammo, gunTool, ammoTool, user, initV, shotDir);
     }
 
     public static Vec3 randomConeGaussian(Vec3 direction, float maxAngleRad, RandomSource random) {

@@ -1,11 +1,10 @@
 package com.kirisamey.tconguns.entity.projectiles;
 
-import com.kirisamey.tconguns.entity.TicgProjectileEntities;
+import com.kirisamey.tconguns.attacking.BulletAttackUtils;
 import com.kirisamey.tconguns.modifiers.TicgModifiers;
 import com.kirisamey.tconguns.syncing.gun.TicgGunPackets2C;
 import com.kirisamey.tconguns.syncing.gun.TicgGunSyncing;
 import com.kirisamey.tconguns.tools.TicgToolStats;
-import com.kirisamey.tconguns.attacking.BulletAttackUtils;
 import com.kirisamey.tconguns.utils.KrMathUtils;
 import lombok.extern.log4j.Log4j2;
 import net.minecraft.core.BlockPos;
@@ -52,67 +51,11 @@ import java.util.ArrayList;
 import java.util.stream.Stream;
 
 @Log4j2
-public class BulletProjectile extends Projectile implements ItemSupplier {
+public abstract class BulletProjectile extends Projectile implements ItemSupplier {
     //<editor-fold desc="Lifetime">
-
-    public static final float MAX_VELOCITY = 2048;
 
     public BulletProjectile(EntityType<? extends Projectile> entityType, Level level) {
         super(entityType, level);
-    }
-
-    @SuppressWarnings("UnusedReturnValue")
-    public static @NotNull BulletProjectile shot(@NotNull ItemStack gun, @NotNull ItemStack ammo,
-                                                 @NotNull IToolStackView gunTool, @NotNull IToolStackView ammoTool,
-                                                 @NotNull LivingEntity user,
-                                                 Level level, float initV, Vec3 shotDir) {
-        var projectile = new BulletProjectile(TicgProjectileEntities.BULLET.get(), level);
-        projectile.setOwner(user);
-        projectile.setGun(gun);
-        projectile.setAmmo(ammo);
-        projectile.setPos(user.getEyePosition());
-        if (initV > MAX_VELOCITY) projectile.setDamageMultiple(initV / MAX_VELOCITY);
-
-        projectile.shoot(shotDir.x, shotDir.y, shotDir.z, KrMathUtils.clampF(initV, 0, MAX_VELOCITY), 0);
-
-        // gun modifiers
-        // 骑士史莱姆做得不错，这个会被附加到所有Projectile上，所以我可以直接往上放词条~
-        var modifierCap = projectile.getCapability(EntityModifierCapability.CAPABILITY).resolve().orElseThrow();
-        modifierCap.setModifiers(
-                new ModifierNBT(Stream.concat(gunTool.getModifiers().getModifiers().stream(), ammoTool.getModifiers().getModifiers().stream()).collect(
-                        () -> new ArrayList<>(modifierCap.getModifiers().getModifiers()),
-                        (list, newEntry) -> {
-                            for (int i = 0; i < list.size(); i++) {
-                                var entry = list.get(i);
-                                if (entry.matches(newEntry.getModifier())) {
-                                    list.set(i, entry.withLevel(
-                                            entry.getLevel() + newEntry.getLevel()
-                                    ));
-                                    return;
-                                }
-                            }
-                            // if not found
-                            list.add(newEntry);
-                        },
-                        (list1, list2) -> {
-                            // FUCK JVAV
-                            // JVAV 的设计理念及其曹丹，你甚至没法只进行一个串行的 Aggregate 操作。
-                            // 而且如你所见它的 Exception 机制也是一坨达芬
-                            // FUCK JVAV
-                            throw new RuntimeException(new OperationNotSupportedException());
-                        }
-                ).stream().toList())
-        );
-
-        var bulletData = PersistentDataCapability.getOrWarn(projectile);
-
-        for (ModifierEntry entry : gunTool.getModifiers()) {
-            entry.getHook(ModifierHooks.PROJECTILE_LAUNCH).onProjectileLaunch(gunTool, entry, user, ammo, projectile, null, bulletData, true);
-        }
-
-        level.addFreshEntity(projectile);
-
-        return projectile;
     }
 
     //</editor-fold>
@@ -188,6 +131,59 @@ public class BulletProjectile extends Projectile implements ItemSupplier {
 
     //<editor-fold desc="Projectile Logic">
 
+    protected abstract float getMaxVelocity();
+
+    @SuppressWarnings("UnusedReturnValue")
+    public void shoot(@NotNull ItemStack gun, @NotNull ItemStack ammo,
+                      @NotNull IToolStackView gunTool, @NotNull IToolStackView ammoTool,
+                      @NotNull LivingEntity user, float initV, Vec3 shotDir) {
+        this.setOwner(user);
+        this.setGun(gun);
+        this.setAmmo(ammo);
+        this.setPos(user.getEyePosition());
+        var maxVelocity = getMaxVelocity();
+        if (initV > maxVelocity) this.setDamageMultiple(initV / maxVelocity);
+
+        this.shoot(shotDir.x, shotDir.y, shotDir.z, KrMathUtils.clampF(initV, 0, maxVelocity), 0);
+
+        // gun modifiers
+        // 骑士史莱姆做得不错，这个会被附加到所有Projectile上，所以我可以直接往上放词条~
+        var modifierCap = this.getCapability(EntityModifierCapability.CAPABILITY).resolve().orElseThrow();
+        modifierCap.setModifiers(
+                new ModifierNBT(Stream.concat(gunTool.getModifiers().getModifiers().stream(), ammoTool.getModifiers().getModifiers().stream()).collect(
+                        () -> new ArrayList<>(modifierCap.getModifiers().getModifiers()),
+                        (list, newEntry) -> {
+                            for (int i = 0; i < list.size(); i++) {
+                                var entry = list.get(i);
+                                if (entry.matches(newEntry.getModifier())) {
+                                    list.set(i, entry.withLevel(
+                                            entry.getLevel() + newEntry.getLevel()
+                                    ));
+                                    return;
+                                }
+                            }
+                            // if not found
+                            list.add(newEntry);
+                        },
+                        (list1, list2) -> {
+                            // FUCK JVAV
+                            // JVAV 的设计理念及其曹丹，你甚至没法只进行一个串行的 Aggregate 操作。
+                            // 而且如你所见它的 Exception 机制也是一坨达芬
+                            // FUCK JVAV
+                            throw new RuntimeException(new OperationNotSupportedException());
+                        }
+                ).stream().toList())
+        );
+
+        var bulletData = PersistentDataCapability.getOrWarn(this);
+
+        for (ModifierEntry entry : gunTool.getModifiers()) {
+            entry.getHook(ModifierHooks.PROJECTILE_LAUNCH).onProjectileLaunch(gunTool, entry, user, ammo, this, null, bulletData, true);
+        }
+
+        level().addFreshEntity(this);
+    }
+
     // 以下代码由 Gemini 3.0 preview 提供，
     // 但AI给那玩意儿依旧根本没法直接用
     // 于是现在基本都是我写的了
@@ -239,11 +235,9 @@ public class BulletProjectile extends Projectile implements ItemSupplier {
         this.setPos(finalTarget.x, finalTarget.y, finalTarget.z);
 
         // 先计算速度衰减再计算命中
-        var va = bulletTool.getStats().get(TicgToolStats.BULLET_VELOCITY_ATTENUATION);
-        double loss = 1 - Math.pow(0.8, va);
-        double friction = 1 - loss * finalTarget.subtract(startPos).length() / motion.length();
-        var vNew = motion.scale(friction);
+        Vec3 vNew = velocityLoss(bulletTool, startPos, motion, finalTarget);
         this.setDeltaMovement(vNew);
+
 
         // 处理碰撞事件
         if (hitResult.getType() != HitResult.Type.MISS) {
@@ -271,9 +265,17 @@ public class BulletProjectile extends Projectile implements ItemSupplier {
 
             if (vNew.lengthSqr() <= 0.0025) {
                 log.debug("bullet in {} lost velocity, discard.", position());
+                onLoseVelocity();
                 discard();
             }
         }
+    }
+
+    protected Vec3 velocityLoss(IToolStackView bulletTool, Vec3 startPos, Vec3 motion, Vec3 finalTargetPos) {
+        var va = bulletTool.getStats().get(TicgToolStats.BULLET_VELOCITY_ATTENUATION);
+        double loss = 1 - Math.pow(0.8, va);
+        double friction = 1 - loss * finalTargetPos.subtract(startPos).length() / motion.length();
+        return motion.scale(friction);
     }
 
     // 这个方法由 Gemini3.1 生成，Gemini 神力！
@@ -321,6 +323,13 @@ public class BulletProjectile extends Projectile implements ItemSupplier {
             return;
         // run onHit()
         this.onHit(hitResult);
+        afterHit(hitResult);
+    }
+
+    protected void afterHit(HitResult hitResult) {
+    }
+
+    protected void onLoseVelocity() {
     }
 
     private EntityHitResult findHitEntity(Vec3 pStartVec, Vec3 pEndVec) {
