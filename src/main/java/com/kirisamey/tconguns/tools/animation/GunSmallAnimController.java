@@ -48,7 +48,7 @@ public class GunSmallAnimController implements ITmtAnimationController {
         if (afterShot >= 0 && afterShot < (20 / shotSpeed)) {
             animId = "shot";
             animT = afterShot * shotSpeed;
-        } else if (afterReload >= 0 && afterReload < (20 / reloadSpeed)) {
+        } else if (afterReload >= 0 && afterReload < (20 / reloadSpeed + 1.5)) {
             animId = switch (itemDisplayContext) {
                 case FIRST_PERSON_RIGHT_HAND, THIRD_PERSON_RIGHT_HAND -> "reload_r";
                 case FIRST_PERSON_LEFT_HAND, THIRD_PERSON_LEFT_HAND -> "reload_l";
