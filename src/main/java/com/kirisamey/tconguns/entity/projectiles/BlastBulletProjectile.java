@@ -4,6 +4,7 @@ import com.kirisamey.tconguns.attacking.TicgDamageTypes;
 import com.kirisamey.tconguns.attacking.damagesources.GunDamageSource;
 import com.kirisamey.tconguns.attacking.damagesources.GunExplosionDamageSource;
 import com.kirisamey.tconguns.tools.TicgToolStats;
+import lombok.Getter;
 import net.minecraft.network.protocol.game.ClientboundExplodePacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -44,11 +45,18 @@ public class BlastBulletProjectile extends BulletProjectile {
     @Override protected void afterHit(HitResult hitResult) {
         super.afterHit(hitResult);
         if (level() instanceof ServerLevel serverLevel) {
-            var radius = 2f;
+            var gunTool = ToolStack.from(getGun());
+            var bulletTool = ToolStack.from(getAmmo());
+            var atk = (double) bulletTool.getStats().get(TicgToolStats.BULLET_ATTACK);
+            atk *= gunTool.getStats().get(TicgToolStats.GUN_ATTACK) + 1;
+            atk *= getDeltaMovement().length() * 20d * 2d / 3d / 2d; // 秒速度/2，另修正2/3
+            atk *= Math.max(getDamageMultiple(), 1);
+
+            var radius = 1.5f;
             var removeBlock = false;
             var explosion = new BulletExplosion(
                     serverLevel, this, getOwner(), getGun(), getAmmo(),
-                    position(), radius, false,
+                    position(), radius, atk, false,
                     removeBlock ? Explosion.BlockInteraction.DESTROY : Explosion.BlockInteraction.KEEP
             );
             if (ForgeEventFactory.onExplosionStart(serverLevel, explosion)) return;
@@ -70,12 +78,15 @@ public class BlastBulletProjectile extends BulletProjectile {
 
     public static class BulletExplosion extends Explosion {
 
+        @Getter private final double damage;
+
         public BulletExplosion(
                 ServerLevel level, Entity bullet, @Nullable Entity user, ItemStack gun, ItemStack ammo,
-                Vec3 pos, float pRadius, boolean pFire,
+                Vec3 pos, float radius, double dmg, boolean fire,
                 BlockInteraction pBlockInteraction
         ) {
-            super(level, bullet, new GunExplosionDamageSource(level, bullet, user, gun, ammo), null, pos.x, pos.y, pos.z, pRadius, pFire, pBlockInteraction);
+            super(level, bullet, new GunExplosionDamageSource(level, bullet, user, gun, ammo), null, pos.x, pos.y, pos.z, radius, fire, pBlockInteraction);
+            this.damage = dmg;
         }
 
     }
