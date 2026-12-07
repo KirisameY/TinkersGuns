@@ -92,7 +92,7 @@ public class TicgToolDefinitionDataProvider extends AbstractToolDefinitionDataPr
                 .module(defT1_2P3)
                 // stats
                 .module(new MultiplyStatsModule(MultiplierNBT.builder()
-                        .set(TicgToolStats.BULLET_VELOCITY, 0.01f)
+                        .set(TicgToolStats.BULLET_VELOCITY, 0.02f)
                         .build()))
                 .smallToolStartingSlots();
     }

@@ -1,6 +1,7 @@
 package com.kirisamey.tconguns.attacking;
 
-import com.kirisamey.tconguns.attacking.damagesources.GunShotDamageSource;
+import com.kirisamey.tconguns.attacking.damagesources.GunDamageSource;
+import com.kirisamey.tconguns.attacking.damagesources.GunShootDamageSource;
 import com.kirisamey.tconguns.entity.projectiles.BulletProjectile;
 import com.kirisamey.tconguns.modifiers.TicgModifiers;
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
@@ -31,7 +32,7 @@ public class BulletAttackUtils {
         var level = projectile.level();
         if (!(level instanceof ServerLevel serverLevel)) return;
 
-        var dmgSrc = new GunShotDamageSource(serverLevel, projectile, owner, gunStack, ammoStack);
+        var dmgSrc = new GunShootDamageSource(serverLevel, projectile, owner, gunStack, ammoStack);
 
         if (owner == null) {
             target.hurt(dmgSrc, atk);

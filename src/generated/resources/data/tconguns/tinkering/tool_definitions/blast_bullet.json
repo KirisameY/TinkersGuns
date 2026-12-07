@@ -38,7 +38,7 @@
     {
       "type": "tconstruct:multiply_stats",
       "multipliers": {
-        "tconguns:bullet_velocity": 0.01
+        "tconguns:bullet_velocity": 0.02
       }
     },
     {

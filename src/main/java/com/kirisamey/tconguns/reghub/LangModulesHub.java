@@ -1,5 +1,6 @@
 package com.kirisamey.tconguns.reghub;
 
+import com.kirisamey.tconguns.attacking.data.TicgDamageTypeLangModule;
 import com.kirisamey.tconguns.book.TicgBookExtendedLangModule;
 import com.kirisamey.tconguns.input.data.TicgKeyMappingsLangModule;
 import com.kirisamey.tconguns.misc.data.TicgMiscLanguageModule;
@@ -21,6 +22,7 @@ class LangModulesHub {
             TicgPatternsLangModule::new,
             TicgModifiersLangModule::new,
             TicgSoundsLangModule::new,
+            TicgDamageTypeLangModule::new,
             TicgKeyMappingsLangModule::new,
             TicgBoltTypeLangModule::new,
             TicgBookExtendedLangModule::new,

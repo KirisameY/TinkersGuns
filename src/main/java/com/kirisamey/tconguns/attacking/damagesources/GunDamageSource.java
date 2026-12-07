@@ -3,23 +3,22 @@ package com.kirisamey.tconguns.attacking.damagesources;
 import com.kirisamey.tconguns.attacking.TicgDamageTypes;
 import lombok.Getter;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import slimeknights.tconstruct.library.tools.helper.TooltipUtil;
-import slimeknights.tconstruct.library.tools.item.ModifiableItem;
-import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
-import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 
-public class GunShotDamageSource extends DamageSource {
-    public GunShotDamageSource(@NotNull ServerLevel level,
-                               @Nullable Entity pDirectEntity, @Nullable Entity pCausingEntity,
-                               ItemStack gunStack, ItemStack ammoStack) {
-        super(TicgDamageTypes.get(level).gunShot(), pDirectEntity, pCausingEntity);
+public abstract class GunDamageSource extends DamageSource {
+    public GunDamageSource(@NotNull ServerLevel level, ResourceKey<DamageType> type,
+                           @Nullable Entity pDirectEntity, @Nullable Entity pCausingEntity,
+                           ItemStack gunStack, ItemStack ammoStack) {
+        super(TicgDamageTypes.get(level).get(type), pDirectEntity, pCausingEntity);
 
         this.gunStack = gunStack;
         this.ammoStack = ammoStack;
