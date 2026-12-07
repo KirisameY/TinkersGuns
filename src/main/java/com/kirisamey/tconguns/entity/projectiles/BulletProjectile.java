@@ -245,6 +245,8 @@ public abstract class BulletProjectile extends Projectile implements ItemSupplie
             this.hasImpulse = true;
         }
 
+        tickEnd(startPos, finalTarget);
+
         // 若击中后被移除，则略过后续判定
         if (this.isRemoved()) {
             return;
@@ -324,6 +326,9 @@ public abstract class BulletProjectile extends Projectile implements ItemSupplie
         // run onHit()
         this.onHit(hitResult);
         afterHit(hitResult);
+    }
+
+    protected void tickEnd(Vec3 startPos, Vec3 finalPos) {
     }
 
     protected void afterHit(HitResult hitResult) {

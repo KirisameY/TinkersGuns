@@ -5,6 +5,7 @@ import com.kirisamey.tconguns.attacking.damagesources.GunDamageSource;
 import com.kirisamey.tconguns.attacking.damagesources.GunExplosionDamageSource;
 import com.kirisamey.tconguns.tools.TicgToolStats;
 import lombok.Getter;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.protocol.game.ClientboundExplodePacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -24,6 +25,7 @@ import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 
 import java.util.List;
+import java.util.stream.Stream;
 
 public class BlastBulletProjectile extends BulletProjectile {
     public BlastBulletProjectile(EntityType<? extends Projectile> entityType, Level level) {
@@ -34,6 +36,12 @@ public class BlastBulletProjectile extends BulletProjectile {
 
     @Override protected float getMaxVelocity() {
         return MAX_VELOCITY;
+    }
+
+    @Override protected void tickEnd(Vec3 startPos, Vec3 finalPos) {
+        var d = finalPos.subtract(startPos)
+                .scale(1d / 20);
+        level().addParticle(ParticleTypes.CRIT, startPos.x, startPos.y, startPos.z, d.x, d.y, d.z);
     }
 
     @Override protected Vec3 velocityLoss(IToolStackView bulletTool, Vec3 startPos, Vec3 motion, Vec3 finalTargetPos) {
