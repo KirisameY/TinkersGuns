@@ -24,7 +24,7 @@ public class GunRecoilApplier {
         var player = mc.player;
         if (player == null) return;
 
-        var addSpd = (double) -recoil;
+        var addSpd = (double) -recoil * 0.678913;
         if (currentSpdY < 0) {
             var m = currentSpdY / addSpd;
             addSpd /= (m + 1);

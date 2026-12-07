@@ -38,6 +38,7 @@
     {
       "type": "tconstruct:multiply_stats",
       "multipliers": {
+        "tconguns:bullet_recoil": 1.5,
         "tconguns:bullet_velocity": 0.02
       }
     },
