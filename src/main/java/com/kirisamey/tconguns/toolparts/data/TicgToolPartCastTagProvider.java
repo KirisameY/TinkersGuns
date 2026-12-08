@@ -46,4 +46,8 @@ public class TicgToolPartCastTagProvider extends ItemTagsProvider {
 
         TicgToolPartCasts.FULL_LIST.forEach(addCast);
     }
+
+    @Override public @NotNull String getName() {
+        return "Tinkers Guns Tool Part Tags Generator";
+    }
 }

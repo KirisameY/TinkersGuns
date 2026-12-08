@@ -31,6 +31,7 @@
   "item.tconguns.blast_bullet.description": "击中物体表面后会引发爆炸的工匠子弹，用作工匠枪械的弹药。\n\n整点赤毒！",
   "item.tconguns.blast_bullet_head": "爆破弹头",
   "item.tconguns.blast_bullet_head_cast": "爆破弹头金质铸模",
+  "item.tconguns.blast_bullet_head_core": "爆破弹头核心",
   "item.tconguns.blast_bullet_head_red_sand_cast": "爆破弹头红沙铸模",
   "item.tconguns.blast_bullet_head_sand_cast": "爆破弹头沙子铸模",
   "item.tconguns.bolt": "枪机",

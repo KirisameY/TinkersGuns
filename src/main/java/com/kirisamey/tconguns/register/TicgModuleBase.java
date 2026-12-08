@@ -80,6 +80,7 @@ public abstract class TicgModuleBase {
 
 
     protected static final Item.Properties ITEM_PROPS = new Item.Properties();
+    protected static final Item.Properties STACK_16_PROPS = new Item.Properties().stacksTo(16);
     protected static final Item.Properties UNSTACKABLE_PROPS = new Item.Properties().stacksTo(1);
 
 

@@ -21,6 +21,7 @@ public class TicgMiscLanguageModule extends TicgLangModule {
 
 
             Pair.of("item.tconguns.test_item", new LanguageEntry("Tinker Guns - Test Item", "匠魂枪械 - 测试物品")),
+            Pair.of("item.tconguns.blast_bullet_head_core", new LanguageEntry("Core of Blast Bullet Head", "爆破弹头核心")),
 
 
             Pair.of("stat.tconguns.barrel", new LanguageEntry("Barrel", "枪管")),

@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:item_part_builder",
-  "pattern": "tconguns:blast_bullet_head",
-  "pattern_item": {
-    "tag": "tconstruct:casts/sand"
-  },
-  "result": "tconguns:blast_bullet_head_sand_cast",
-  "title_key": "tconstruct:sand_cast"
-}

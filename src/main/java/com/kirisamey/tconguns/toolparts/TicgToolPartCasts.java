@@ -18,7 +18,7 @@ public class TicgToolPartCasts extends TicgModuleBase {
     public static final List<CastItemObject> FULL_LIST = new ArrayList<>();
 
     public static final CastItemObject BASE_BULLET_HEAD = cast(TicgToolParts.BASE_BULLET_HEAD);
-    public static final CastItemObject BLAST_BULLET_HEAD = cast(TicgToolParts.BLAST_BULLET_HEAD);
+//    public static final CastItemObject BLAST_BULLET_HEAD = cast(TicgToolParts.BLAST_BULLET_HEAD);
     public static final CastItemObject BASE_BULLET_SHELL = cast(TicgToolParts.BASE_BULLET_SHELL);
     public static final CastItemObject GUNPOWDER = cast(TicgToolParts.GUNPOWDER);
 

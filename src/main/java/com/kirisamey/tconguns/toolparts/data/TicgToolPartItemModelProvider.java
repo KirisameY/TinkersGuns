@@ -12,6 +12,7 @@ import net.minecraftforge.client.model.generators.ItemModelProvider;
 import net.minecraftforge.client.model.generators.ModelFile;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import net.minecraftforge.registries.ForgeRegistries;
+import org.jetbrains.annotations.NotNull;
 import slimeknights.mantle.registration.object.ItemObject;
 import slimeknights.tconstruct.common.data.model.MaterialModelBuilder;
 import slimeknights.tconstruct.library.tools.part.MaterialItem;
@@ -76,5 +77,9 @@ public class TicgToolPartItemModelProvider extends ItemModelProvider {
     private MaterialModelBuilder<ItemModelBuilder> part(ItemObject<? extends MaterialItem> part) {
         var id = part.getId();
         return part(id, "parts/" + id.getPath());
+    }
+
+    @Override public @NotNull String getName() {
+        return "Tinkers Guns Tool Part Model Generator";
     }
 }

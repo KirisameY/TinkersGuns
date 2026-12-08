@@ -2,14 +2,9 @@
   "type": "tconstruct:part_builder",
   "cost": 1,
   "pattern": "tconguns:blast_bullet_head",
-  "pattern_item": [
-    {
-      "tag": "tconstruct:patterns/default"
-    },
-    {
-      "item": "tconguns:blast_bullet_head_cast"
-    }
-  ],
+  "pattern_item": {
+    "item": "tconguns:blast_bullet_head_core"
+  },
   "result": {
     "item": "tconguns:blast_bullet_head"
   }

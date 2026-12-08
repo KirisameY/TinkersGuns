@@ -2,6 +2,9 @@ package com.kirisamey.tconguns.reghub;
 
 import com.kirisamey.tconguns.TconGuns;
 import com.kirisamey.tconguns.materials.data.*;
+import com.kirisamey.tconguns.misc.data.TicgMiscItemModelProvider;
+import com.kirisamey.tconguns.misc.data.TicgMiscItemTagProvider;
+import com.kirisamey.tconguns.misc.data.TicgMiscRecipeProvider;
 import com.kirisamey.tconguns.modifiers.data.TicgModifierColorsProvider;
 import com.kirisamey.tconguns.modifiers.data.TicgModifierRecipesProvider;
 import com.kirisamey.tconguns.register.data.TicgBlockTagProvider;
@@ -60,6 +63,11 @@ public final class DataGenHelper {
         generator.addProvider(isServer, new TicgToolRecipeProvider(packOutput));
         generator.addProvider(isServer, new TicgStationSlotLayoutProvider(packOutput));
         generator.addProvider(isServer, new TicgToolTagProvider(packOutput, lookupProvider, blockTags.contentsGetter(), existingFileHelper));
+
+        // other items
+        generator.addProvider(isServer, new TicgMiscRecipeProvider(packOutput));
+        generator.addProvider(isServer, new TicgMiscItemTagProvider(packOutput, lookupProvider, blockTags.contentsGetter(), existingFileHelper));
+        generator.addProvider(isClient, new TicgMiscItemModelProvider(packOutput, existingFileHelper));
 
         // for modifiers
         generator.addProvider(isServer, new TicgModifierRecipesProvider(packOutput));
